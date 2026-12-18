@@ -1,0 +1,9 @@
+.env*
+.runtime/
+node_modules/
+dist/
+*.log
+data/
+*.db*
+src-tauri/target/
+src-tauri/gen/

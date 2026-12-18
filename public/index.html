@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-business="general">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GV Agenda — GentleVanguard</title>
+  <meta name="description" content="Agenda nativa del stack GentleVanguard: contactos, calendario, notas, recordatorios y calculadora." />
+  <meta name="theme-color" content="#0B1020" />
+  <link rel="icon" type="image/png" href="/assets/brand/gv/gv-icon-official-transparent.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/brand/gv/gv-icon-official.png" />
+  <link rel="stylesheet" href="/assets/gv-fonts.css" />
+  <link rel="stylesheet" href="/assets/gv-shell.css" />
+  <link rel="stylesheet" href="/assets/gv-tokens.css" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/btn-active.css" />
+  <script>
+    // Tema temprano para evitar flash (antes de que cargue main.js).
+    // gv-cc-theme = clave global del stack (homologación GV); gvag-theme legacy.
+    (function () {
+      var t = localStorage.getItem('gv-cc-theme') || localStorage.getItem('gvag-theme') || 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar gv-topbar">
+      <div class="brand">
+        <img class="brand-star gv-brand-logo" src="/assets/brand/gv/gv-icon-official-transparent.png" alt="GentleVanguard" width="32" height="32" />
+        <span class="brand-wordmark gv-brand-wordmark">Gentle<span class="wm-grad">Vanguard</span></span>
+        <span class="brand-context"><small>GV Agenda</small></span>
+      </div>
+
+      <nav class="context-switcher" id="contextSwitcher" aria-label="Emprendimiento activo"></nav>
+      <span class="mode-badge" id="modeBadge" hidden title="Tus datos se guardan en este dispositivo">Modo local · datos en este dispositivo</span>
+
+      <div class="searchbox" id="searchbox">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar contacto, nota, cita…" autocomplete="off" />
+      </div>
+
+      <button class="operator-chip" id="operatorChip" title="Operador activo — clic para cambiar" aria-label="Operador activo"></button>
+      <button class="btn-icon lang-btn" id="langBtn" title="Idioma / Language / Idioma" aria-label="Cambiar idioma">ES</button>
+      <button class="btn-icon" id="themeToggle" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg class="ico" id="themeIco" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="btn-icon" id="settingsBtn" title="Preferencias" aria-label="Preferencias">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>
+      </button>
+    </header>
+
+    <div class="layout">
+      <aside class="sidenav" id="sidenav"></aside>
+      <main class="view" id="view" aria-live="polite"></main>
+    </div>
+
+    <footer class="gv-footer">
+      <div class="footer-quote">
+        <span class="footer-line footer-line-primary">El trabajo del stack, <strong>en su momento.</strong></span>
+        <span class="footer-line footer-line-secondary">Organizá, gestioná y avanzá.</span>
+      </div>
+      <div class="footer-seal">
+        <span class="seal">
+          <img class="seal-logo" src="/assets/brand/gv/gv-icon-official-transparent.png" alt="GentleVanguard" width="32" height="32" />
+          <span class="seal-body">
+            <span class="seal-wordmark">Gentle<strong>Vanguard</strong></span>
+            <span class="seal-tagline">Sistemas &amp; apps a medida</span>
+          </span>
+        </span>
+      </div>
+    </footer>
+
+    <nav class="bottomnav" id="bottomnav" aria-label="Navegación"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="ctx-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* ============================================================
+   GV Agenda — alias semánticos de calendario sobre el paquete canónico GV.
+   Las categorías de eventos conservan colores para distinguir datos.
+   Prefijo local --k-*; --gv-* se importa sin redefiniciones.
+   ============================================================ */
+
+:root {
+  /* Legibilidad: los controles nativos (date/time/select) adoptan el esquema del tema */
+  color-scheme: light;
+
+  /* Marca */
+  --k-gold: #00BFFF; /* canon GV: azure */
+  --k-gold-bright: #33C9FF;
+  --k-gold-soft: #DFF2FC;
+  --k-navy: #0B1020; /* canon GV: near-black */
+  --k-navy-deep: #0B1020;
+  --k-blue: #A855F7; /* canon GV: purple */
+
+  /* Tema claro (marfil) */
+  --k-bg: #EEF2F6;
+  --k-bg-accent: #E3E9EF;
+  --k-surface: #FFFFFF;
+  --k-surface-2: #FBF8F2;
+  --k-surface-3: #EAEFF4;
+  --k-ink: #0B1020;
+  --k-ink-2: #3D4652;
+  --k-ink-3: #5A6472; /* contraste AA sobre superficies claras */
+  --k-line: #D8DFE7;
+  --k-line-strong: #C2CCD7;
+
+  /* Acento activo por contexto (default = general) */
+  --k-accent: #1F3A5C;
+  --k-accent-contrast: #FFFFFF;
+  --k-accent-soft: #E7EBF2;
+  /* D-24 legibilidad con cualquier acento: rellenos suficientemente oscuros para
+     texto blanco y texto de acento siempre con contraste sobre la superficie */
+  --k-accent-strong: color-mix(in srgb, var(--k-accent) 78%, #241C10);
+  --k-accent-ink: color-mix(in srgb, var(--k-accent) 62%, var(--k-ink));
+
+  /* Estados */
+  --k-ok: #3E7C4F;
+  --k-warn: #B07818;
+  --k-danger: #A14A3F;
+  --k-info: #3D5A80;
+
+  /* Tipos de evento (leyenda del calendario) */
+  --k-t-evento: #00BFFF;
+  --k-t-reunion: #A855F7;
+  --k-t-entrega: #E3B341;
+  --k-t-live: #F778BA;
+  --k-t-cita: #3FB950;
+  --k-t-bloque: #6E7480;
+  --k-t-note: #D29922;
+  --k-t-reminder: #B05A3C;
+  --k-t-calc: #58A6FF;
+
+  /* Tipografía — canon GV: Poppins display + Inter cuerpo */
+  --k-font-display: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --k-font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* Geometría */
+  --k-radius-sm: 8px;
+  --k-radius: 14px;
+  --k-radius-lg: 20px;
+  --k-shadow: 0 1px 2px rgba(32, 26, 18, .06), 0 8px 24px -12px rgba(32, 26, 18, .18);
+  --k-shadow-lg: 0 4px 12px rgba(32, 26, 18, .08), 0 24px 48px -16px rgba(32, 26, 18, .28);
+
+  /* Movimiento */
+  --k-ease: cubic-bezier(.22, .61, .36, 1);
+  --k-t-fast: 140ms;
+  --k-t: 280ms;
+
+  --k-topbar-h: 64px;
+  --k-sidenav-w: 232px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --k-bg: #0B1020;
+  --k-bg-accent: #10161D;
+  --k-surface: #161B22;
+  --k-surface-2: #1B222B;
+  --k-surface-3: #222933;
+  --k-ink: #E6EDF3;
+  --k-ink-2: #9DA7B3;
+  --k-ink-3: #8B96A3; /* contraste AA sobre superficies oscuras */
+  --k-line: #29313C;
+  --k-line-strong: #36404B;
+
+  --k-accent-soft: #1D2B44;
+  --k-gold-soft: #0E2A3C;
+  --k-accent-strong: color-mix(in srgb, var(--k-accent) 78%, #060A0F);
+  /* 55% de acento daba 4.05:1 del nav activo sobre --k-accent-soft (axe). 45% aclara
+     el texto (~5.1:1) manteniendo el matiz del acento. */
+  --k-accent-ink: color-mix(in srgb, var(--k-accent) 45%, #E6EDF3);
+
+  --k-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -12px rgba(0, 0, 0, .5);
+  --k-shadow-lg: 0 4px 12px rgba(0, 0, 0, .45), 0 24px 48px -16px rgba(0, 0, 0, .6);
+
+  --k-t-evento: #C9A85A;
+  --k-t-reunion: #5E7FA8;
+  --k-t-entrega: #C07B5F;
+  --k-t-live: #9B7FD4;
+  --k-t-cita: #4F9C89;
+  --k-t-bloque: #8A92A3;
+  --k-t-note: #D0B268;
+  --k-t-reminder: #C97A5C;
+  --k-t-calc: #6E8DB8;
+}
+
+/* Acento por emprendimiento activo */
+[data-business='malabis'] {
+  --k-accent: var(--k-gold);
+  --k-accent-contrast: #FFFFFF;
+  --k-accent-soft: var(--k-gold-soft);
+}
+[data-theme='dark'][data-business='malabis'] {
+  --k-accent: var(--k-gold-bright);
+  --k-accent-soft: #2E2814;
+}
+[data-business='nova'] {
+  --k-accent: var(--k-blue);
+  --k-accent-contrast: #FFFFFF;
+  --k-accent-soft: #E2E9F2;
+}
+[data-theme='dark'][data-business='nova'] {
+  --k-accent: #6E92C4;
+  --k-accent-soft: #16273F;
+}
+[data-business='general'][data-theme='light'] {
+  --k-accent: var(--gv-cyan-deep);
+}
+
+/* GV-native semantic aliases. Event categories retain their distinct data colors. */
+:root, :root[data-theme='dark'], :root[data-theme='light'] {
+  --k-gold: var(--gv-cyan);
+  --k-gold-bright: var(--gv-cyan-soft);
+  --k-blue: var(--gv-purple);
+  --k-bg: var(--gv-bg);
+  --k-bg-accent: var(--gv-bg-elevated);
+  --k-surface: var(--gv-surface);
+  --k-surface-2: var(--gv-surface-raised);
+  --k-surface-3: var(--gv-bg-elevated);
+  --k-ink: var(--gv-text);
+  --k-ink-2: var(--gv-text-secondary);
+  --k-ink-3: var(--gv-muted);
+  --k-line: var(--gv-border);
+  --k-line-strong: var(--gv-border-accent);
+  --k-font-display: var(--gv-font-display);
+  --k-font-body: var(--gv-font-body);
+  --k-ok: var(--gv-green);
+  --k-warn: var(--gv-amber);
+  --k-danger: var(--gv-red);
+  --k-info: var(--gv-info);
+}

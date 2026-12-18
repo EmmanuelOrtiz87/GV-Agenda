@@ -1,0 +1,20 @@
+{
+  "name": "gv-agenda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GV Agenda — agenda nativa del estudio Gentle Vanguard. Zero-dependency Node app, homologada con Kairós Agenda.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:e2e": "node --test tests/e2e-smoke.mjs",
+    "test:journey": "node tests/e2e-journey.mjs",
+    "backup": "node scripts/backup.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

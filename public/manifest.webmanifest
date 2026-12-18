@@ -1,0 +1,44 @@
+{
+  "name": "GV Agenda — GentleVanguard",
+  "short_name": "GV Agenda",
+  "description": "Agenda nativa de GentleVanguard: contactos, calendario, notas, recordatorios y calculadora.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["productivity", "business"],
+  "share_target": {
+    "action": "/share-contact",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        { "name": "contactFiles", "accept": ["text/vcard", ".vcf"] }
+      ]
+    }
+  },
+  "icons": [
+    { "src": "/assets/brand/gv/gv-icon-official.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/brand/gv/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calendario",
+      "short_name": "Calendario",
+      "url": "/#/calendario"
+    },
+    {
+      "name": "Recordatorios",
+      "short_name": "Pendientes",
+      "url": "/#/recordatorios"
+    }
+  ]
+}

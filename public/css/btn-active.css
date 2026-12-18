@@ -1,0 +1,16 @@
+/* FIX: Estilo para botón activo — para notificaciones */
+.btn-active {
+  background: var(--k-ok);
+  color: #FFFFFF;
+  border-color: var(--k-ok);
+}
+.btn-active:hover {
+  background: color-mix(in srgb, var(--k-ok) 90%, transparent);
+  color: #FFFFFF;
+  border-color: color-mix(in srgb, var(--k-ok) 90%, transparent);
+}
+.btn-active:disabled {
+  background: var(--k-ok);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
