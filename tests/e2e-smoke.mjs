@@ -13,7 +13,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,12 +47,12 @@ before(async () => {
     env: {
       ...process.env,
       KAIROS_PORT: String(port),
-      KAIROS_DATA_DIR: join(dataDir, 'data'),
+      KAIROS_DATA_DIR: '',
+      GV_AGENDA_DATA_DIR: join(dataDir, 'data'),
       KAIROS_RUNTIME_DIR: join(dataDir, 'runtime'),
       KAIROS_HOST: '127.0.0.1',
     },
     stdio: 'ignore',
-    windowsHide: true,
     windowsHide: true,
   });
   let up = false;
@@ -85,6 +85,7 @@ after(async () => {
 
 test('E2E: health ok:true con DB vacía y la app renderiza el shell GV', async () => {
   const health = await (await fetch(`${base}/api/health`)).json();
+  assert.ok(existsSync(join(dataDir, 'data', 'gv-agenda.db')));
   assert.equal(health.ok, true, 'health debe ser ok:true (bug 2026-10-06 homologado)');
   await page.goto(base);
   await page.waitForSelector('#contextSwitcher', { timeout: 10_000 });
@@ -96,6 +97,11 @@ test('E2E: health ok:true con DB vacía y la app renderiza el shell GV', async (
   }));
   assert.equal(brand.wordmark, 'GentleVanguard', 'la marca del topbar debe usar el wordmark oficial');
   assert.equal(brand.logoWidth, 32, 'el icono oficial del topbar debe medir 32px');
+});
+
+test('E2E: una dirección mal formada no interrumpe el servicio', async () => {
+  assert.equal((await fetch(base + '/%')).status, 400);
+  assert.equal((await fetch(base + '/api/health')).status, 200);
 });
 
 test('E2E: descripción rápida propone datos y exige confirmar antes de guardar', async () => {

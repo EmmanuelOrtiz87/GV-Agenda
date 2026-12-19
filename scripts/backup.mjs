@@ -6,9 +6,10 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, unlinkSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { agendaDataDir } from '../server/data-dir.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dataDir = process.env.GV_AGENDA_DATA_DIR || process.env.KAIROS_DATA_DIR || join(root, 'data');
+const dataDir = agendaDataDir(root);
 const dbPath = join(dataDir, 'gv-agenda.db');
 const uploadsDir = join(dataDir, 'uploads');
 const backupsDir = join(dataDir, 'backups');

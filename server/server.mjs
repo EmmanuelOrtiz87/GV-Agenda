@@ -1,8 +1,8 @@
 /**
- * kairos-agenda — server/server.mjs
+ * GV Agenda — server/server.mjs
  *
  * Entrypoint: HTTP puro (cero deps). Sirve public/ y enruta /api/* hacia Api.
- * Escribe pidfile (.runtime/kairos-agenda.pid) y lo limpia en SIGTERM/SIGINT
+ * Escribe pidfile (.runtime/gv-agenda.pid) y lo limpia en SIGTERM/SIGINT
  * (regla de oro de daemons del stack). Bind loopback por default (D-08);
  * KAIROS_HOST=0.0.0.0 para acceso por LAN (celular en el mismo Wi-Fi).
  */
@@ -11,12 +11,13 @@ import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync, rmSyn
 import { extname, join, normalize, resolve, dirname } from 'node:path';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { agendaDataDir } from '../server/data-dir.mjs';
 import { Api, readBody, evaluateOnly } from './api.mjs';
 import { readMultipart } from './attachments.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = join(root, 'public');
-const dataDir = process.env.KAIROS_DATA_DIR || join(root, 'data');
+const dataDir = agendaDataDir(root);
 const dbPath = join(dataDir, 'gv-agenda.db');
 const runtimeDir = process.env.KAIROS_RUNTIME_DIR || resolve(root, '.runtime');
 const pidFile = join(runtimeDir, 'gv-agenda.pid');
@@ -71,8 +72,15 @@ function serveStatic(req, res, pathname) {
 }
 
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  const pathname = decodeURIComponent(url.pathname);
+  let url;
+  let pathname;
+  try {
+    url = new URL(req.url, 'http://localhost');
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end('Bad Request');
+    return;
+  }
 
   try {
     if (pathname.startsWith('/api/')) {

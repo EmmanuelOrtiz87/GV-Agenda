@@ -1,14 +1,15 @@
 /**
- * kairos-agenda — scripts/doctor.mjs
- * Chequeo de salud para sandbox-gv: DB accesible, tablas, server respondiendo.
+ * GV Agenda — scripts/doctor.mjs
+ * Chequeo de salud local: DB accesible, tablas, server respondiendo.
  */
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { agendaDataDir } from '../server/data-dir.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dataDir = process.env.KAIROS_DATA_DIR || join(root, 'data');
+const dataDir = agendaDataDir(root);
 const dbPath = join(dataDir, 'gv-agenda.db');
 const port = process.env.KAIROS_PORT || 4196;
 
