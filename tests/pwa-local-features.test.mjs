@@ -201,6 +201,26 @@ test('búsqueda global ofrece resultados aproximados y una lista completa selecc
   }
 });
 
+test('el resumen identifica como General los contactos sin emprendimiento al reabrir', async () => {
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  try {
+    const home = await context.newPage();
+    await home.goto(base + '/#/general');
+    await home.waitForFunction(() => document.body.dataset.mode === 'local');
+    await home.evaluate(async () => {
+      const { LocalApi } = await import('/js/local-api.mjs');
+      const api = new LocalApi('gvag-local-db-v1');
+      await api.handle('POST', 'contacts', { name: 'Contacto general', phone: '5550100000' });
+    });
+    await home.reload();
+    const card = home.locator('.kpi').filter({ hasText: 'Contactos' }).first();
+    await card.waitFor();
+    assert.match(await card.innerText(), /General: 1/);
+  } finally {
+    await context.close();
+  }
+});
+
 test('navegación móvil no requiere scroll horizontal y muestra las demás secciones en Más', async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
   const mobilePage = await context.newPage();

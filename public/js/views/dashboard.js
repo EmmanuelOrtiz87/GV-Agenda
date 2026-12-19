@@ -58,7 +58,8 @@ export async function dashboardPage(container) {
     const sum = (rows) => forBiz(rows).reduce((a, r) => a + r.n, 0);
     const byBiz = (rows) => forBiz(rows).map((r) => {
       const b = state.businesses.find((x) => x.id === r.business_id);
-      return `${b?.name || '?'}: ${r.n}`;
+      const label = r.business_id == null ? t('General') : b?.name || '#' + r.business_id;
+      return `${label}: ${r.n}`;
     }).join(' · ');
 
     const defs = [
