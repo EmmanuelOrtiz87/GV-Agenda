@@ -51,7 +51,7 @@ independientes. Los cambios de un dispositivo no aparecen automáticamente en el
 En PowerShell, desde la carpeta de descargas, reemplazá el nombre del archivo por el que bajaste.
 
 ```powershell
-Get-FileHash .\GV-Agenda-1.0.0-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\GV-Agenda-1.0.1-Windows-x64.exe -Algorithm SHA256
 ```
 
 Compará todos los caracteres con `SHA256-instaladores-Agenda.txt` de esa misma versión. Si difieren,
