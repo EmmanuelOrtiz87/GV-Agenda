@@ -207,6 +207,27 @@ test('navegación móvil no requiere scroll horizontal y muestra las demás secc
   try {
     await mobilePage.goto(`${base}/#/general`);
     await mobilePage.waitForFunction(() => document.body.dataset.mode === 'local');
+    const search = mobilePage.locator('#searchInput');
+    await search.waitFor({ state: 'visible' });
+    await mobilePage.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 390, 640]) {
+      await mobilePage.setViewportSize({ width, height: 844 });
+      for (const focused of [false, true]) {
+        if (focused) await search.focus();
+        else await search.blur();
+        const fits = await search.evaluate((input) => {
+          const style = getComputedStyle(input);
+          const context = document.createElement('canvas').getContext('2d');
+          context.font = style.font;
+          const available = input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+          const rect = input.getBoundingClientRect();
+          return rect.left >= 0 && rect.right <= innerWidth && context.measureText(input.placeholder).width <= available;
+        });
+        assert.ok(fits, 'El buscador debe mostrar el texto completo a ' + width + ' px (foco ' + focused + ')');
+      }
+    }
+    await search.blur();
+    await mobilePage.setViewportSize({ width: 390, height: 844 });
     const nav = mobilePage.locator('#bottomnav');
     // Bajo carga del audit, el layout del bottomnav (fuentes/iconos) puede no
     // haber asentado al primer tick y la medición da un falso scroll
