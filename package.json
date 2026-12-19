@@ -1,6 +1,6 @@
 {
   "name": "gv-agenda",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "GV Agenda — agenda nativa del estudio Gentle Vanguard. Zero-dependency Node app, homologada con Kairós Agenda.",
   "type": "module",

@@ -417,3 +417,212 @@ html
     border-color: ButtonText;
   }
 }
+
+/* One monochrome glyph per action. The accessible name belongs to the control. */
+:root {
+  --gv-glyph-sun: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202v2m0%2016v2M2%2012h2m16%200h2M5%205l1.5%201.5m11%2011L19%2019M5%2019l1.5-1.5m11-11L19%205M17%2012a5%205%200%201%201-10%200%205%205%200%201%201%2010%200%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-moon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2013A9%209%200%201%201%2011%203a7%207%200%200%200%2010%2010Z%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-language: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%205h12M8%203v2m3%200c-1%206-4%209-9%2011M5%208c1%203%203%205%206%207m1%206%205-12%205%2012m-8-4h6%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-menu: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18M3%2012h18M3%2018h18%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-close: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%205l14%2014M19%205%205%2019%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-plus: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012h16M12%204v16%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-check: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012l6%206L21%206%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-search: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M17%2010a7%207%200%201%201-14%200%207%207%200%201%201%2014%200m-2%205%206%206%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-alert: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%202%2021h20L12%203ZM12%2010v4m0%203v.2%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-info: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%201%201-20%200%2010%2010%200%201%201%2020%200M12%2011v5m0-9v.2%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-back: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2012H3m8-8-8%208%208%208%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-next: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h18m-8-8%208%208-8%208%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-music: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017V5l12-2v12M9%2017a3%203%200%201%201-6%200%203%203%200%201%201%206%200m12-2a3%203%200%201%201-6%200%203%203%200%201%201%206%200%22%2F%3E%3C%2Fsvg%3E');
+  --gv-glyph-calendar: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20stroke-width%3D%221.85%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h18v16H3ZM7%203v4m10-4v4M3%2010h18M7%2014h1m4%200h1m-6%203h1%22%2F%3E%3C%2Fsvg%3E');
+}
+[data-gv-icon='sun'] {
+  --gv-glyph: var(--gv-glyph-sun);
+}
+[data-gv-icon='moon'] {
+  --gv-glyph: var(--gv-glyph-moon);
+}
+[data-gv-icon='language'] {
+  --gv-glyph: var(--gv-glyph-language);
+}
+[data-gv-icon='menu'] {
+  --gv-glyph: var(--gv-glyph-menu);
+}
+[data-gv-icon='close'] {
+  --gv-glyph: var(--gv-glyph-close);
+}
+[data-gv-icon='plus'] {
+  --gv-glyph: var(--gv-glyph-plus);
+}
+[data-gv-icon='check'] {
+  --gv-glyph: var(--gv-glyph-check);
+}
+[data-gv-icon='search'] {
+  --gv-glyph: var(--gv-glyph-search);
+}
+[data-gv-icon='alert'] {
+  --gv-glyph: var(--gv-glyph-alert);
+}
+[data-gv-icon='info'] {
+  --gv-glyph: var(--gv-glyph-info);
+}
+[data-gv-icon='back'] {
+  --gv-glyph: var(--gv-glyph-back);
+}
+[data-gv-icon='next'] {
+  --gv-glyph: var(--gv-glyph-next);
+}
+[data-gv-icon='music'] {
+  --gv-glyph: var(--gv-glyph-music);
+}
+[data-gv-icon='calendar'] {
+  --gv-glyph: var(--gv-glyph-calendar);
+}
+.gv-glyph,
+.gv-topbar
+  button:is(
+    .gv-theme-toggle,
+    #themeToggle,
+    .gv-lang-dropdown-toggle,
+    .gv-shell-menu
+  )[aria-label]::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  vertical-align: middle;
+  background: currentColor;
+  mask: var(--gv-glyph) center/contain no-repeat;
+  pointer-events: none;
+}
+.gv-topbar button:is(.gv-theme-toggle, #themeToggle) {
+  --gv-glyph: var(--gv-glyph-sun);
+}
+html[data-theme='light'] .gv-topbar button:is(.gv-theme-toggle, #themeToggle) {
+  --gv-glyph: var(--gv-glyph-moon);
+}
+.gv-topbar button.gv-lang-dropdown-toggle {
+  --gv-glyph: var(--gv-glyph-language);
+}
+.gv-topbar button.gv-shell-menu {
+  --gv-glyph: var(--gv-glyph-menu);
+}
+.gv-topbar button.gv-shell-menu[aria-expanded='true'] {
+  --gv-glyph: var(--gv-glyph-close);
+}
+html
+  body
+  .gv-topbar
+  button:is(.gv-theme-toggle, #themeToggle, .gv-lang-dropdown-toggle, .gv-shell-menu)[aria-label]
+  > :is(svg, span, i, img) {
+  display: none !important;
+}
+html
+  body
+  .gv-topbar
+  button:is(.gv-theme-toggle, #themeToggle, .gv-lang-dropdown-toggle, .gv-shell-menu)[aria-label] {
+  font-size: 0;
+}
+.gv-field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  font: 500 0.9rem/1.45 var(--gv-font-body);
+}
+.gv-field :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--gv-hit);
+  padding: 0.625rem 0.75rem;
+  background: var(--gv-surface);
+  color: var(--gv-text);
+  border: 1px solid var(--gv-control-edge);
+  border-radius: var(--gv-radius-md);
+  font: inherit;
+}
+.gv-field [role='alert'] {
+  color: var(--gv-field-error);
+}
+.gv-notice:not(:empty),
+.gv-empty {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-md);
+  background: var(--gv-surface);
+  color: var(--gv-text);
+}
+.gv-notice:not(:empty) {
+  border-inline-start: 3px solid var(--gv-focus);
+}
+.gv-notice[role='alert']:not(:empty) {
+  border-inline-start-color: var(--gv-field-error);
+}
+.gv-notice .gv-glyph,
+.gv-empty .gv-glyph {
+  color: var(--gv-focus);
+}
+.gv-notice[role='alert'] .gv-glyph {
+  color: var(--gv-field-error);
+}
+.gv-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  background: var(--gv-surface);
+  color: var(--gv-text);
+  padding: 1.25rem;
+}
+.gv-dialog h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+.gv-dialog form[method='dialog'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+@keyframes gv-enter {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gv-notice:not(:empty),
+  .gv-dialog[open],
+  .gv-lang-dropdown-menu:not([hidden]) {
+    animation: gv-enter 150ms ease-out;
+  }
+  .gv-topbar button[aria-label]::before,
+  .gv-btn .gv-glyph {
+    transition: transform 140ms ease-out;
+  }
+  .gv-topbar button[aria-label]:enabled:active::before,
+  .gv-btn:enabled:active .gv-glyph {
+    transform: scale(0.88);
+  }
+}
+@media (forced-colors: active) {
+  .gv-glyph,
+  .gv-topbar
+    button:is(
+      .gv-theme-toggle,
+      #themeToggle,
+      .gv-lang-dropdown-toggle,
+      .gv-shell-menu
+    )[aria-label]::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
