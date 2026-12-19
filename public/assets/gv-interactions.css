@@ -389,6 +389,15 @@ html
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* El límite global de duración crea transiciones implícitas de tamaño y espaciado. */
+  html,
+  html body,
+  html body *,
+  html body *::before,
+  html body *::after {
+    transition-property: color, background-color, border-color, opacity, box-shadow !important;
+  }
+
   html
     body
     :is(
@@ -497,6 +506,8 @@ html
   block-size: 1.25rem;
   vertical-align: middle;
   background: currentColor;
+  /* Android WebView anterior a Chromium 120 requiere el prefijo. */
+  -webkit-mask: var(--gv-glyph) center/contain no-repeat;
   mask: var(--gv-glyph) center/contain no-repeat;
   pointer-events: none;
 }

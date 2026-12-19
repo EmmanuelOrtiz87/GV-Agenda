@@ -619,7 +619,7 @@
   display: flex; align-items: center; gap: 10px;
 }
 @media (max-width: 640px) {
-  .modal-overlay { place-items: end stretch; padding: 0; }
+  .modal-overlay { place-items: end center; padding: 0 0 12px; }
   .modal {
     width: 100%;
     max-height: 88dvh;
