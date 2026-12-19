@@ -142,7 +142,7 @@ export function businessAvatarEl(b, size = 26, cls = '') {
 export function toast(message, type = 'ok', ms = 3200) {
   const root = document.getElementById('toast-root');
   const colors = { ok: 'var(--k-ok)', warn: '#E5A83C', err: '#E08A7C', info: '#7FA3D0' };
-  const t = el('div', { class: `toast ${type === 'ok' ? '' : type}`, role: 'status' },
+  const t = el('div', { class: `toast ${type === 'ok' ? '' : type}`, role: type === 'err' ? 'alert' : 'status', 'data-tone': type === 'ok' ? 'success' : type },
     el('span', { class: 't-dot', style: { background: colors[type] || colors.ok } }),
     message);
   root.append(t);
@@ -163,17 +163,42 @@ export function closeAllDropdowns() {
   });
 }
 
-export function openModal({ title, body, footer, wide }) {
+export function openModal({ title, body, footer, wide, onDismiss }) {
   // FIX: Cerrar todos los dropdowns abiertos antes de mostrar el modal
   closeAllDropdowns();
 
   const root = document.getElementById('modal-root');
   const overlay = el('div', { class: 'modal-overlay', role: 'dialog', 'aria-modal': 'true' });
   const box = el('div', { class: 'modal', style: wide ? { width: 'min(760px, 100%)' } : null });
-  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
-  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  const opener = document.activeElement;
+  overlay.tabIndex = -1;
+  if (title) overlay.setAttribute('aria-label', typeof title === 'string' ? title : title.textContent);
+  const close = () => {
+    if (!overlay.isConnected) return;
+    const top = root.lastElementChild === overlay;
+    overlay.remove();
+    document.removeEventListener('keydown', onKey);
+    if (top && opener?.isConnected) opener.focus({ preventScroll: true });
+  };
+  const dismiss = () => { close(); onDismiss?.(); };
+  const onKey = (event) => {
+    if (event.defaultPrevented || event.isComposing || root.lastElementChild !== overlay) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dismiss();
+    } else if (event.key === 'Tab') {
+      const items = Array.from(box.querySelectorAll('button, a[href], input, select, textarea, [tabindex]'))
+        .filter(node => node.tabIndex >= 0 && !node.matches(':disabled') && node.getClientRects().length);
+      const first = items[0] || overlay;
+      const last = items.at(-1) || overlay;
+      if (!items.includes(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
+  };
   document.addEventListener('keydown', onKey);
-  overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(); });
+  overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) dismiss(); });
   if (title) box.append(el('h2', { class: 'modal-title' }, title));
   const bodyWrap = el('div', {});
   if (typeof body === 'string') bodyWrap.innerHTML = body;
@@ -182,6 +207,7 @@ export function openModal({ title, body, footer, wide }) {
   if (footer) box.append(footer);
   overlay.append(box);
   root.append(overlay);
+  overlay.focus({ preventScroll: true });
   return { close, box };
 }
 
@@ -190,6 +216,7 @@ export function confirmDialog({ title = '¿Confirmás?', message, okLabel = 'Con
     const footer = el('div', { class: 'form-actions' });
     const { close } = openModal({
       title,
+      onDismiss: () => resolve(false),
       body: el('p', { style: { color: 'var(--k-ink-2)', fontSize: '14px' } }, message || ''),
       footer,
     });
@@ -199,7 +226,7 @@ export function confirmDialog({ title = '¿Confirmás?', message, okLabel = 'Con
       onclick: () => { close(); resolve(true); },
     }, okLabel);
     footer.append(cancel, ok);
-    ok.focus();
+    (danger ? cancel : ok).focus();
   });
 }
 
@@ -211,13 +238,25 @@ export function reasonDialog({ title, okLabel = 'Guardar', placeholder = 'Contá
       el('textarea', { placeholder, maxlength: 300 }));
     const err = el('div', { class: 'field-err', style: { display: 'none', color: 'var(--k-danger)', fontSize: '12px' } }, 'Indicá el motivo (mínimo 3 caracteres).');
     const footer = el('div', { class: 'form-actions' });
-    const { close } = openModal({ title, body: el('div', {}, field, err), footer });
+    const { close } = openModal({ title, body: el('div', {}, field, err), footer, onDismiss: () => resolve(null) });
+    const input = field.querySelector('textarea');
+    input.id = 'reason-' + document.querySelectorAll('.modal-overlay').length;
+    field.querySelector('label').htmlFor = input.id;
+    err.id = input.id + '-error';
+    err.setAttribute('role','alert');
+    input.setAttribute('aria-describedby',err.id);
+    input.addEventListener('input', () => {
+      if (input.value.trim().length >= 3) {
+        input.removeAttribute('aria-invalid');
+        err.style.display = 'none';
+      }
+    });
     const cancel = el('button', { class: 'btn btn-ghost', onclick: () => { close(); resolve(null); } }, 'Volver');
     const ok = el('button', {
       class: 'btn',
       onclick: () => {
         const reason = field.querySelector('textarea').value.trim();
-        if (reason.length < 3) { err.style.display = 'block'; return; }
+        if (reason.length < 3) { err.style.display = 'block'; input.setAttribute('aria-invalid','true'); input.focus(); return; }
         close();
         resolve(reason);
       },

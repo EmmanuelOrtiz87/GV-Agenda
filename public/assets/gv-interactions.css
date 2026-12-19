@@ -1,0 +1,419 @@
+/* GV native applications only. Leave editor canvases, commerce examples and customer brands alone. */
+:root {
+  --gv-interactions: 1;
+  --gv-action: var(--gv-purple-deep, #7c3aed);
+  --gv-focus: var(--gv-accent-text, #06b6d4);
+  --gv-control-edge: color-mix(in srgb, var(--gv-text) 46%, var(--gv-surface));
+  --gv-field-error: #ff909b;
+  --gv-hit: 40px;
+}
+:root[data-theme='light'] {
+  --gv-field-error: #ae213e;
+}
+@media (pointer: coarse), (max-width: 639px) {
+  :root {
+    --gv-hit: 44px;
+  }
+}
+
+/* A consistent keyboard target, even on custom links and listboxes. */
+html
+  body
+  :is(a, button, input, select, textarea, summary, [tabindex], [contenteditable]):focus-visible,
+html body .gv-native-language:focus-within {
+  outline: 2px solid var(--gv-focus);
+  outline-offset: 3px;
+  scroll-margin-block: 96px;
+}
+html body :is(button, [role='button'], input, textarea, select) {
+  accent-color: var(--gv-action);
+}
+html body :is(button, input, select, textarea):disabled,
+html body [role='button'][aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+html body button[aria-busy='true'] {
+  cursor: progress;
+}
+html body :is(button, a)[aria-busy='true'] {
+  opacity: 0.82;
+}
+
+html body .gv-topbar [hidden] {
+  display: none;
+}
+html[data-theme='dark'] .gv-topbar #themeToggle .theme-icon-dark,
+html[data-theme='light'] .gv-topbar #themeToggle .theme-icon-light {
+  display: none;
+}
+html[data-theme='dark'] .gv-topbar #themeToggle .theme-icon-light,
+html[data-theme='light'] .gv-topbar #themeToggle .theme-icon-dark {
+  display: inline-flex;
+}
+html body .gv-topbar :is(.btn-icon, .gv-theme-toggle):not([hidden], select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+html body .gv-topbar .gv-brand-logo {
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Keep inline controls, calendar cells and editor tools at their own density. */
+html
+  body
+  :is(
+    .gv-btn,
+    .btn,
+    .primary-button,
+    .secondary-button,
+    .button-primary,
+    .crm-btn,
+    .vs-btn,
+    .primary-action,
+    .dhk-btn
+  ):not(.btn-icon, .gv-btn-icon, .btn-sm, .small) {
+  box-sizing: border-box;
+  min-height: var(--gv-hit);
+  border-radius: var(--gv-radius-md);
+  font-family: var(--gv-font-body);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html
+  body
+  :is(
+    .gv-btn-primary,
+    .btn-primary,
+    [data-business] .btn:where(:not(.btn-ghost, .btn-active, .btn-danger)),
+    .btn.primary,
+    .primary-button,
+    .primary-action,
+    .crm-btn--primary,
+    .button-primary,
+    .vs-btn-primary,
+    .dhk-btn--primary,
+    button.primary
+  ):not(.danger, .destructive, [aria-pressed='true']) {
+  background: var(--gv-action);
+  border-color: transparent;
+  color: white;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 #ffffff29;
+}
+html
+  body
+  .gv-topbar
+  :is(.gv-icon-btn, .btn-icon, .gv-shell-menu, .gv-theme-toggle, .gv-lang-dropdown-toggle):not(
+    select
+  ) {
+  box-sizing: border-box;
+  min-width: var(--gv-hit);
+  min-height: var(--gv-hit);
+  border-radius: var(--gv-radius-md);
+  background-color: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  color: var(--gv-text);
+}
+html body .gv-topbar :is(.gv-theme-toggle, .gv-icon-btn, .btn-icon) svg {
+  width: 18px;
+  height: 18px;
+}
+html body .gv-topbar .gv-brand-logo {
+  flex-shrink: 0;
+}
+html body .gv-topbar-inner {
+  flex-wrap: wrap;
+}
+html body :is(.gv-lang-dropdown-menu, [role='menu']) :is(button, [role='menuitem']) {
+  min-height: var(--gv-hit);
+  text-align: start;
+}
+html
+  body
+  :is(
+    button[aria-pressed='true'],
+    [role='tab'][aria-selected='true'],
+    .gv-topbar button[aria-expanded='true']
+  ) {
+  box-shadow: inset 0 -2px var(--gv-focus);
+}
+@media (hover: hover) {
+  html
+    body
+    :is(
+      .gv-btn,
+      .btn,
+      .primary-button,
+      .secondary-button,
+      .gv-icon-btn,
+      .btn-icon,
+      button.primary,
+      .crm-btn,
+      .vs-btn,
+      .dhk-btn
+    ):enabled:hover {
+    box-shadow:
+      inset 0 0 0 1px var(--gv-focus),
+      inset 0 0 0 100vmax #80808014;
+  }
+}
+html
+  body
+  :is(
+    .gv-btn,
+    .btn,
+    .primary-button,
+    .secondary-button,
+    .gv-icon-btn,
+    .btn-icon,
+    button.primary,
+    .crm-btn,
+    .vs-btn,
+    .dhk-btn
+  ):enabled:active {
+  box-shadow: inset 0 0 0 100vmax #0002;
+}
+
+/* Keep icons, clear buttons and custom select arrows intact. */
+html
+  body
+  :is(form, dialog, [role='dialog'], .modal, .gv-form, .form-field, .dialog-field)
+  :is(
+    input:not([type]),
+    input[type='text'],
+    input[type='search'],
+    input[type='url'],
+    input[type='tel'],
+    input[type='password'],
+    input[type='email'],
+    input[type='number'],
+    input[type='date'],
+    input[type='time'],
+    input[type='datetime-local'],
+    select,
+    textarea
+  ):not([hidden], .sr-only) {
+  font-family: var(--gv-font-body);
+  color: var(--gv-text);
+  background-color: var(--gv-surface-raised);
+  border: 1px solid var(--gv-control-edge);
+  border-radius: var(--gv-radius-md);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--gv-hit);
+  padding-block: 8px;
+}
+html body :is(input, textarea)::placeholder {
+  color: var(--gv-text-secondary);
+  opacity: 0.84;
+}
+html body :is(form, dialog, .modal, [role='dialog']) :is(input, select, textarea):focus {
+  border-color: var(--gv-focus);
+}
+html
+  body
+  :is(form, dialog, .modal, [role='dialog'])
+  :is(input, select, textarea):is([aria-invalid='true'], :user-invalid) {
+  border-color: var(--gv-field-error);
+  box-shadow: inset 3px 0 var(--gv-field-error);
+}
+html
+  body
+  :is(
+    dialog,
+    .modal-card,
+    .action-dialog,
+    .crm-modal,
+    .ar-modal,
+    .gv-modal,
+    .censor-modal,
+    .dhk-modal,
+    .modal[role='dialog'],
+    .modal-overlay > .modal
+  ):not(:fullscreen) {
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 24px);
+  max-block-size: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  overflow: auto;
+  background-color: var(--gv-surface);
+  color: var(--gv-text);
+  border: 1px solid var(--gv-border);
+  border-radius: var(--gv-radius-lg);
+  box-shadow: 0 18px 56px #050b1e3d;
+}
+dialog::backdrop {
+  background: rgb(5 10 22 / 0.58);
+}
+html body :is(.modal-actions, .dialog-actions, .form-actions, .modal-footer, .gv-modal-footer) {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html body :is(.toast, .gv-toast, .ar-toast, .ps-toast, .app-toast, .sfx-toast):not(:empty) {
+  box-sizing: border-box;
+  max-width: min(480px, calc(100vw - 32px));
+  overflow-wrap: anywhere;
+  background-color: var(--gv-surface-raised);
+  color: var(--gv-text);
+  border: 1px solid var(--gv-border);
+  border-inline-start: 4px solid var(--gv-focus);
+  border-radius: var(--gv-radius-md);
+  box-shadow: 0 6px 24px #050b1e24;
+}
+html
+  body
+  :is(.toast, .gv-toast, .ar-toast, .ps-toast, .app-toast, .sfx-toast):is(
+    .error,
+    .err,
+    [data-kind='error'],
+    [data-tone='error'],
+    [role='alert']
+  ):not(:empty) {
+  border-inline-start-color: var(--gv-field-error);
+}
+html
+  body
+  :is(.toast, .gv-toast, .ar-toast, .ps-toast, .app-toast, .sfx-toast):is(
+    .success,
+    [data-kind='success'],
+    [data-tone='success']
+  ):not(:empty) {
+  border-inline-start-color: var(--gv-green);
+}
+@media (max-width: 639px) {
+  html body :is(form, dialog, [role='dialog'], .modal) :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  html body .gv-topbar .gv-topbar-inner {
+    gap: 6px;
+    padding-block: 8px;
+  }
+  html body .gv-topbar .gv-brand {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    gap: 6px;
+  }
+  html body .gv-topbar .gv-shell-controls {
+    margin-inline-start: auto;
+    gap: 4px;
+  }
+  html body .gv-topbar .gv-shell-actions {
+    order: 2;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  html body .gv-topbar .gv-shell-menu {
+    margin-inline-start: 0;
+  }
+  html body .gv-topbar .gv-brand + .gv-shell-menu {
+    order: 1;
+  }
+  html body .gv-topbar .gv-brand-wordmark {
+    display: none;
+  }
+  html body .gv-topbar .brand-context {
+    display: inline-flex;
+  }
+  html body .gv-topbar.topbar {
+    column-gap: 6px;
+  }
+  html body .gv-topbar .gv-shell-context {
+    padding-inline-start: 6px;
+  }
+  html body .gv-topbar .gv-shell-context small {
+    font-size: 10px;
+  }
+  html body .gv-topbar .gv-shell-controls:has(.status-pill) {
+    display: contents;
+  }
+  html body .gv-topbar .gv-shell-controls > .status-pill {
+    order: 2;
+    margin: 0;
+  }
+  html body .gv-topbar .gv-shell-actions:has(.search) {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+  html body .gv-topbar .gv-shell-actions .search {
+    min-width: 0;
+    width: 100%;
+  }
+  html body .gv-topbar .gv-shell-actions .search-kbd {
+    display: none;
+  }
+  html body .gv-topbar .gv-topbar-inner:has(.gv-shell-controls) > .gv-brand {
+    margin-inline-end: auto;
+  }
+  html body .gv-topbar .gv-topbar-inner > .gv-collapsible {
+    max-height: 45dvh;
+    overflow-y: auto;
+  }
+  html body .gv-topbar .gv-shell-context {
+    min-width: 0;
+  }
+  html body .gv-topbar .gv-brand .gv-shell-context,
+  html body .gv-topbar .gv-brand .gv-shell-context small {
+    display: inline-flex;
+  }
+  html body .gv-topbar .gv-shell-context small {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html
+    body
+    :is(
+      .gv-btn,
+      .gv-icon-btn,
+      .primary-button,
+      .secondary-button,
+      .btn-icon,
+      .btn,
+      .crm-btn,
+      .vs-btn,
+      .dhk-btn
+    ) {
+    transition:
+      background-color var(--gv-duration-fast) var(--gv-ease-out),
+      box-shadow var(--gv-duration-instant) ease-out,
+      border-color var(--gv-duration-fast) ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html
+    body
+    :is(
+      button,
+      input,
+      select,
+      textarea,
+      dialog,
+      .toast,
+      .app-toast,
+      .gv-toast,
+      .gv-modal,
+      .modal,
+      .gv-lang-dropdown-menu
+    ) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+@media (forced-colors: active) {
+  html body :focus-visible {
+    outline-color: Highlight;
+  }
+  html body :is(button, dialog, input, select, textarea) {
+    border-color: ButtonText;
+  }
+}

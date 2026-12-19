@@ -176,3 +176,29 @@ test('E2E: Preferencias monta días hábiles y plantillas WhatsApp (features hom
   assert.match(prefsText, /Plantilla de deuda/, 'la pestaña Preferencias no muestra plantillas de WhatsApp');
   assert.match(prefsText, /Activar notificaciones del navegador|Notificaciones activas|Permiso bloqueado/, 'falta el botón de notificaciones');
 });
+
+test('Diálogos apilados, foco, validación y cancelación con Escape', {timeout:15000}, async () => {
+  await page.goto(base);
+  await page.locator('#settingsBtn').focus();
+  await page.evaluate(async () => {
+    const ui = await import('/js/ui.js');
+    ui.toast('Error de prueba', 'err', 6000);
+    window.reasonResult = ui.reasonDialog({title:'Motivo'});
+    window.confirmResult = ui.confirmDialog({title:'Eliminar', danger:true});
+  });
+  assert.equal(await page.locator('#toast-root [role=alert]').innerText(),'Error de prueba');
+  assert.equal(await page.locator(':focus').innerText(),'Volver');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await page.locator(':focus').innerText(),'Confirmar');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => window.confirmResult),false);
+  assert.equal(await page.locator('.modal-overlay').count(),1);
+  assert.equal(await page.locator('textarea:focus').count(),1);
+  await page.locator('.modal .btn:not(.btn-ghost)').click();
+  assert.equal(await page.locator('textarea:focus').getAttribute('aria-invalid'),'true');
+  await page.locator('.modal textarea').fill('Revisar');
+  assert.equal(await page.locator('.modal textarea').getAttribute('aria-invalid'),null);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => window.reasonResult),null);
+  assert.equal(await page.locator('#settingsBtn:focus').count(),1);
+});

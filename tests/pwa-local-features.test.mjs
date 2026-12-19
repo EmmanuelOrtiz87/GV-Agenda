@@ -207,6 +207,11 @@ test('navegación móvil no requiere scroll horizontal y muestra las demás secc
   try {
     await mobilePage.goto(`${base}/#/general`);
     await mobilePage.waitForFunction(() => document.body.dataset.mode === 'local');
+    // Esperar el relevo del service worker igual que en la prueba de vCards.
+    await mobilePage.waitForFunction(() =>
+      navigator.serviceWorker.controller && performance.getEntriesByType('navigation')[0]?.type === 'reload',
+      null, { timeout: 15_000 },
+    );
     const search = mobilePage.locator('#searchInput');
     await search.waitFor({ state: 'visible' });
     await mobilePage.evaluate(() => document.fonts.ready);
