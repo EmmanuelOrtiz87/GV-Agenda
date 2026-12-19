@@ -330,7 +330,8 @@ function setupTheme() {
 function setupLangBtn() {
   const btn = document.getElementById('langBtn');
   if (!btn) return;
-  const refresh = () => { btn.textContent = getLang().toUpperCase(); };
+  const current = getLang();
+  btn.setAttribute('aria-label', (current === 'en' ? 'Language' : 'Idioma') + ' · ' + current.toUpperCase());
   btn.addEventListener('click', (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     contextMenu(rect.left, rect.bottom + 6, LANGS.map((l) => ({
@@ -343,7 +344,6 @@ function setupLangBtn() {
       },
     })));
   });
-  refresh();
 }
 
 // ── Panel de Configuración (RF-53..57) ──────────────────────────────────────

@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const source = await readFile(new URL('../public/sw.js', import.meta.url), 'utf8');
 
 test('GV Agenda service worker mantiene cache API versionada y stale-while-revalidate', () => {
-  assert.match(source, /const CACHE = 'gvag-v16'/);
+  assert.match(source, /const CACHE = 'gvag-v17'/);
   assert.ok(source.includes("'/js/core/occurrences.mjs'"));
   assert.match(source, /const API_CACHE = 'gvag-api-v1'/);
   assert.match(source, /'\/js\/core\/natural-event\.mjs'/);

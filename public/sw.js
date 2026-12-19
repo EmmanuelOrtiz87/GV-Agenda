@@ -3,7 +3,7 @@
    - API mutating: siempre red e invalida las lecturas cacheadas.
    - JS/CSS/HTML: network-first con fallback a cache (offline-ish).
    - Fuentes/imágenes: cache-first (inmutables en la práctica). */
-const CACHE = 'gvag-v16';
+const CACHE = 'gvag-v17';
 const API_CACHE = 'gvag-api-v1';
 const API_CACHE_EXCLUDE = ['/api/health', '/api/metrics', '/api/wa/', '/api/attachments'];
 const SHELL = [
