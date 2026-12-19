@@ -477,13 +477,18 @@ html
 [data-gv-icon='calendar'] {
   --gv-glyph: var(--gv-glyph-calendar);
 }
+.gv-topbar .gv-native-language > span[aria-hidden='true'],
 .gv-glyph,
 .gv-topbar
   button:is(
     .gv-theme-toggle,
     #themeToggle,
+    .theme-toggle,
     .gv-lang-dropdown-toggle,
-    .gv-shell-menu
+    #language-toggle,
+    .gv-lang-dropdown > .gv-icon-btn,
+    .gv-shell-menu,
+    .gv-menu-button
   )[aria-label]::before {
   content: '';
   display: inline-block;
@@ -495,33 +500,60 @@ html
   mask: var(--gv-glyph) center/contain no-repeat;
   pointer-events: none;
 }
-.gv-topbar button:is(.gv-theme-toggle, #themeToggle) {
+.gv-topbar button:is(.gv-theme-toggle, #themeToggle, .theme-toggle) {
   --gv-glyph: var(--gv-glyph-sun);
 }
-html[data-theme='light'] .gv-topbar button:is(.gv-theme-toggle, #themeToggle) {
+html[data-theme='light'] .gv-topbar button:is(.gv-theme-toggle, #themeToggle, .theme-toggle) {
   --gv-glyph: var(--gv-glyph-moon);
 }
-.gv-topbar button.gv-lang-dropdown-toggle {
+.gv-topbar
+  :is(
+    button.gv-lang-dropdown-toggle,
+    #language-toggle,
+    .gv-lang-dropdown > .gv-icon-btn,
+    .gv-native-language
+  ) {
   --gv-glyph: var(--gv-glyph-language);
 }
-.gv-topbar button.gv-shell-menu {
+.gv-topbar button:is(.gv-shell-menu, .gv-menu-button) {
   --gv-glyph: var(--gv-glyph-menu);
 }
-.gv-topbar button.gv-shell-menu[aria-expanded='true'] {
+.gv-topbar button:is(.gv-shell-menu, .gv-menu-button)[aria-expanded='true'] {
   --gv-glyph: var(--gv-glyph-close);
 }
 html
   body
   .gv-topbar
-  button:is(.gv-theme-toggle, #themeToggle, .gv-lang-dropdown-toggle, .gv-shell-menu)[aria-label]
+  button:is(
+    .gv-theme-toggle,
+    #themeToggle,
+    .theme-toggle,
+    .gv-lang-dropdown-toggle,
+    #language-toggle,
+    .gv-lang-dropdown > .gv-icon-btn,
+    .gv-shell-menu,
+    .gv-menu-button
+  )[aria-label]
   > :is(svg, span, i, img) {
   display: none !important;
 }
 html
   body
   .gv-topbar
-  button:is(.gv-theme-toggle, #themeToggle, .gv-lang-dropdown-toggle, .gv-shell-menu)[aria-label] {
-  font-size: 0;
+  button:is(
+    .gv-theme-toggle,
+    #themeToggle,
+    .theme-toggle,
+    .gv-lang-dropdown-toggle,
+    #language-toggle,
+    .gv-lang-dropdown > .gv-icon-btn,
+    .gv-shell-menu,
+    .gv-menu-button
+  )[aria-label] {
+  font-size: 0 !important;
+}
+.gv-topbar .gv-native-language > span[aria-hidden='true'] {
+  font-size: 0 !important;
 }
 .gv-field {
   display: grid;
@@ -619,8 +651,12 @@ html
     button:is(
       .gv-theme-toggle,
       #themeToggle,
+      .theme-toggle,
       .gv-lang-dropdown-toggle,
-      .gv-shell-menu
+      #language-toggle,
+      .gv-lang-dropdown > .gv-icon-btn,
+      .gv-shell-menu,
+      .gv-menu-button
     )[aria-label]::before {
     forced-color-adjust: none;
     background: ButtonText;
