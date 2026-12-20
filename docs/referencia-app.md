@@ -10,9 +10,9 @@ Versión declarada en package.json · 1.0.4
 
 ## Último ajuste registrado
 
-Primera referencia del contenido versionado.
+- Documentación · 2 (`README.md`, `uso.md`)
 
-Árbol de referencia · 9b05b72770d0bff0
+Árbol de referencia · 6c7d51e51ae3110f
 
 ## Temas del manual
 
@@ -51,3 +51,7 @@ Son escenarios declarados. El resultado se comprueba al ejecutar las pruebas.
 - `E2E: health ok:true con DB vacía y la app renderiza el shell GV`
 
 Se muestran 15 de 112 entradas.
+
+## Documentos relacionados
+
+- [uso](uso.md)

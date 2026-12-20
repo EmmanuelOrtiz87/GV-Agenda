@@ -9,6 +9,10 @@ trabajar sin conexión.
 [**Descargar GV Agenda**](https://github.com/EmmanuelOrtiz87/GV-Agenda/releases/latest) ·
 [Instalación](#instalación) · [Primeros pasos](#primeros-pasos) · [Ayuda](#ayuda)
 
+Guardá una cita y volvé a localizarla por fecha en el mismo dispositivo.
+
+**[Comprobar dónde queda guardada una cita](docs/uso.md)**
+
 ## Instalación
 
 Abrí la versión publicada con una cuenta que tenga acceso al repositorio. En **Assets** elegí el
