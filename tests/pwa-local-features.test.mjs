@@ -275,21 +275,24 @@ test('navegación móvil no requiere scroll horizontal y muestra las demás secc
 
 test('un operador puede renombrarse y un recordatorio resuelto puede reactivarse', async () => {
   const context = await browser.newContext();
-  await context.addInitScript(async () => {
-    const { LocalApi } = await import('/js/local-api.mjs');
-    const localApi = new LocalApi('gvag-local-db-v1');
-    await localApi.handle('PUT', 'settings', {
-      operators: JSON.stringify([{ name: 'Ana Operadora', role: 'admin' }]),
-      active_operator: 'Ana Operadora',
-    });
-    const reminders = (await localApi.handle('GET', 'reminders')).payload.items;
-    if (!reminders.some((reminder) => reminder.text === 'Llamar para confirmar el pedido')) {
-      const created = await localApi.handle('POST', 'reminders', { text: 'Llamar para confirmar el pedido' });
-      await localApi.handle('POST', `reminders/${created.payload.id}/status`, { status: 'resuelto', reason: 'Se completó' });
-    }
-  });
   const managementPage = await context.newPage();
   try {
+    // Preparar IndexedDB en el mismo origen antes de que la app lea los ajustes.
+    await managementPage.route('**/seed-operators', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }));
+    await managementPage.goto(`${base}/seed-operators`);
+    await managementPage.evaluate(async () => {
+      const { LocalApi } = await import('/js/local-api.mjs');
+      const localApi = new LocalApi('gvag-local-db-v1');
+      await localApi.handle('PUT', 'settings', {
+        operators: JSON.stringify([{ name: 'Ana Operadora', role: 'admin' }]),
+        active_operator: 'Ana Operadora',
+      });
+      const reminders = (await localApi.handle('GET', 'reminders')).payload.items;
+      if (!reminders.some((reminder) => reminder.text === 'Llamar para confirmar el pedido')) {
+        const created = await localApi.handle('POST', 'reminders', { text: 'Llamar para confirmar el pedido' });
+        await localApi.handle('POST', `reminders/${created.payload.id}/status`, { status: 'resuelto', reason: 'Se completó' });
+      }
+    });
     await managementPage.goto(`${base}/#/general`);
     await managementPage.waitForFunction(() => document.body.dataset.mode === 'local');
     await managementPage.locator('#settingsBtn').click();

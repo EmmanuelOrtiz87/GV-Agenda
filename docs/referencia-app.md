@@ -10,9 +10,11 @@ Versión declarada en package.json · 1.0.4
 
 ## Último ajuste registrado
 
-- Documentación · 2 (`README.md`, `uso.md`)
+- Documentación · 1 (`README.md`)
+- Interfaz y recursos · 1 (`i18n.js`)
+- Pruebas · 1 (`pwa-local-features.test.mjs`)
 
-Árbol de referencia · 6c7d51e51ae3110f
+Árbol de referencia · 505df7e7457771fc
 
 ## Temas del manual
 

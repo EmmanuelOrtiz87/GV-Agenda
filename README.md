@@ -55,7 +55,7 @@ independientes. Los cambios de un dispositivo no aparecen automáticamente en el
 En PowerShell, desde la carpeta de descargas, reemplazá el nombre del archivo por el que bajaste.
 
 ```powershell
-Get-FileHash .\GV-Agenda-1.0.2-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\GV-Agenda-1.0.4-Windows-x64.exe -Algorithm SHA256
 ```
 
 Compará todos los caracteres con `SHA256-instaladores-Agenda.txt` de esa misma versión. Si difieren,
@@ -69,9 +69,10 @@ Instalá Node.js 24 LTS. Desde esa carpeta ejecutá `npm start` y abrí
 [GV Agenda](http://127.0.0.1:4196). Mantené el servicio en la interfaz local.
 
 Por defecto, la base y los adjuntos están en `data/`. Para usar otra carpeta, definí
-`GV_AGENDA_DATA_DIR` al iniciar el servicio y al ejecutar los scripts. Si tu lanzador ya define
-`KAIROS_DATA_DIR`, esa ruta tiene prioridad para conservar la ubicación anterior. Cambiar la
-configuración no traslada los datos. Comprobá la ruta antes de abrir una agenda existente.
+`GV_AGENDA_DATA_DIR` al iniciar el servicio y al ejecutar los scripts (por compatibilidad con
+instalaciones anteriores, si tu lanzador define `KAIROS_DATA_DIR`, esa ruta mantiene prioridad).
+Cambiar la configuración no traslada los datos: comprobá la ruta antes de abrir una agenda
+existente.
 
 Con la aplicación detenida, `npm run backup` crea una copia de la base y los adjuntos en
 `data/backups/`. El programa conserva las últimas 14 copias. Guardá otra fuera del equipo.

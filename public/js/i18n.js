@@ -30,7 +30,6 @@ const DICTS = {
     'Emprendimientos': 'Businesses', 'Vista general': 'Overview',
     'General': 'All', 'Vista unificada de los emprendimientos': 'Unified view of the businesses',
     // Dashboard
-    'Contactos': 'Contacts',
     'Eventos esta semana': 'Events this week',
     'Recordatorios pendientes': 'Pending reminders',
     'Notas activas': 'Active notes',
