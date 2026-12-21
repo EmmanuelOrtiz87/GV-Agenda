@@ -10,11 +10,10 @@ Versión declarada en package.json · 1.0.4
 
 ## Último ajuste registrado
 
-- Documentación · 1 (`README.md`)
-- Interfaz y recursos · 1 (`i18n.js`)
-- Pruebas · 1 (`pwa-local-features.test.mjs`)
+- Documentación · 2 (`README.md`, `desktop-dark.png`)
+- Otros componentes · 1 (`cover.png`)
 
-Árbol de referencia · 505df7e7457771fc
+Árbol de referencia · dd10835e3a4f61c7
 
 ## Temas del manual
 
@@ -22,6 +21,7 @@ Versión declarada en package.json · 1.0.4
 - `Ejecutar desde el código`
 - `Instalación`
 - `Primeros pasos`
+- `Recorrido visual`
 
 ## Comandos del proyecto
 

@@ -1,13 +1,14 @@
 # GV Agenda
 
-![GV Agenda](cover.png)
+![GentleVanguard · GV Agenda · Turnos, contactos, notas y recordatorios](cover.png)
 
 GV Agenda guarda tus citas, contactos, notas y recordatorios en el dispositivo. Si atendés por
 turnos, podés agendar una visita, asociarla a un contacto y encontrar después lo que anotaste. Podés
 trabajar sin conexión.
 
 [**Descargar GV Agenda**](https://github.com/EmmanuelOrtiz87/GV-Agenda/releases/latest) ·
-[Instalación](#instalación) · [Primeros pasos](#primeros-pasos) · [Ayuda](#ayuda)
+[Instalación](#instalación) · [Primeros pasos](#primeros-pasos) ·
+[Recorrido visual](#recorrido-visual) · [Ayuda](#ayuda)
 
 Guardá una cita y volvé a localizarla por fecha en el mismo dispositivo.
 
@@ -35,6 +36,10 @@ independientes. Los cambios de un dispositivo no aparecen automáticamente en el
 3. Pulsá **Agendar** y comprobá que la cita aparezca en el día elegido.
 4. Si tenés que llamar antes de la cita, creá un recordatorio con la fecha de la llamada. Marcá la
    tarea como resuelta al terminar.
+
+## Recorrido visual
+
+![Vista de escritorio de GV Agenda con calendario, contactos y recordatorios](docs/screenshots/desktop-dark.png)
 
 ## Ayuda
 
